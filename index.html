@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>星神命途测试 - 崩坏：星穹铁道</title>
+  <meta name="description" content="星穹铁道主题的MBTI性格测试，发现属于你的星神命途" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 星空背景 -->
+  <div class="stars-bg" id="starsBg"></div>
+
+  <main class="app">
+    <!-- 欢迎页 -->
+    <section class="page welcome-page active" id="welcomePage">
+      <div class="welcome-content">
+        <div class="logo-area">
+          <div class="star-icon">✦</div>
+          <h1 class="main-title">星神命途测试</h1>
+          <p class="sub-title">崩坏：星穹铁道 × MBTI</p>
+        </div>
+        <div class="intro-card">
+          <p>在浩瀚的星海中，每一位行者都有属于自己的命途。</p>
+          <p>回答 16 道问题，发现与你灵魂共鸣的星神之力。</p>
+        </div>
+        <button class="btn-primary" id="startBtn">踏上旅途</button>
+        <p class="hint-text">测试约需 2 分钟 · 纯本地运行，数据不上传</p>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section class="page quiz-page" id="quizPage">
+      <div class="quiz-header">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">1 / 16</span>
+      </div>
+      <div class="quiz-content">
+        <div class="question-card">
+          <span class="question-tag" id="questionTag">性格维度</span>
+          <h2 class="question-text" id="questionText">题目加载中...</h2>
+        </div>
+        <div class="options-area">
+          <button class="option-btn" id="optionA" data-index="0">
+            <span class="option-label">A</span>
+            <span class="option-text" id="optionAText">选项A</span>
+          </button>
+          <div class="option-divider">或</div>
+          <button class="option-btn" id="optionB" data-index="1">
+            <span class="option-label">B</span>
+            <span class="option-text" id="optionBText">选项B</span>
+          </button>
+        </div>
+      </div>
+      <button class="btn-back" id="backBtn">← 上一题</button>
+    </section>
+
+    <!-- 加载页 -->
+    <section class="page loading-page" id="loadingPage">
+      <div class="loading-content">
+        <div class="orbit-loader">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-core">✦</div>
+        </div>
+        <p class="loading-text">正在与星神建立连接...</p>
+        <p class="loading-sub">请稍候</p>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section class="page result-page" id="resultPage">
+      <div class="result-content">
+        <div class="result-header">
+          <div class="path-bg-image" id="pathBgImage"></div>
+          <div class="path-bg-fallback" id="pathBgFallback"></div>
+          <p class="result-label">你的命途是</p>
+          <div class="path-icon" id="pathIcon">✦</div>
+          <h1 class="path-name" id="pathName">命途名称</h1>
+          <p class="path-name-en" id="pathNameEn">Path Name</p>
+        </div>
+        <div class="result-card">
+          <p class="path-description" id="pathDescription">描述加载中...</p>
+          <div class="traits-section">
+            <h3>命途特质</h3>
+            <div class="traits-list" id="traitsList"></div>
+          </div>
+          <div class="characters-section">
+            <h3>代表角色</h3>
+            <div class="characters-list" id="charactersList"></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary" id="retryBtn">再次测试</button>
+          <button class="btn-secondary" id="shareBtn">复制结果</button>
+        </div>
+        <p class="result-footer">本测试仅供娱乐，与游戏实际设定无关</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 提示条 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
